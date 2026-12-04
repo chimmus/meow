@@ -36,8 +36,9 @@ fn main() {
     
     let suffix = linef::suffix(args.e);
 
-    if !args.path.is_some() {
+    if args.path.is_none() {
         readstdin(number_type, suffix);
+        return;
     }
     let path = shellexpand::tilde(&args.path
         .expect("meow: Failed to understand path!")
