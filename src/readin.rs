@@ -8,8 +8,8 @@ use crate::linef::*;
 */
 
 pub fn readstdin(lf: LineNumberf, suffixf: String) {
+    let mut ln: u32 = 1;
     if stream() {
-        let mut ln: u32 = 1;
         loop{
             let mut read = String::new();
             io::stdin()
@@ -27,14 +27,15 @@ pub fn readstdin(lf: LineNumberf, suffixf: String) {
     } else {
         let mut read = String::new();
         io::stdin().read_to_string(&mut read).unwrap();
-        for (ln, line) in read.lines().enumerate() {
+        for line in read.lines() {
             if line.trim_end_matches(&['\r', '\n'][..]).is_empty() && lf == LineNumberf::Blank {
                print!("{suffixf}\n");
                continue;
             }
             println!("{}{}{}", if lf == LineNumberf::Number || lf == LineNumberf::Blank
-                {prefix((ln as u32)+1)} 
+                {prefix(ln)} 
                 else {"".to_string()}, line, suffixf); // Butchered this
+            ln += 1;
         }
     }
 }
