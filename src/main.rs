@@ -36,8 +36,9 @@ fn main() {
     
     let suffix = linef::suffix(args.e);
 
-    if !args.path.is_some() {
+    if args.path.is_none() {
         readstdin(number_type, suffix);
+        return;
     }
     let path = shellexpand::tilde(&args.path
         .expect("meow: Failed to understand path!")
@@ -45,12 +46,14 @@ fn main() {
         .into_owned();
     let (lr, success) = line_read(&path);
     if success && args_empty(args.b, args.n) {
-        print!("{lr}");
+        for line in lr.lines() {
+            println!("{line}{suffix}");
+        }
     }
     if success && args.n && !args.b {
         let mut ln: u32 = 1;
         for line in lr.lines() {
-            println!("{}{line}", linef::prefix(ln));
+            println!("{}{line}{suffix}", linef::prefix(ln));
             ln += 1;
         }
     }
@@ -58,7 +61,7 @@ fn main() {
         let mut ln: u32 = 1;
         for line in lr.lines() {
             if !line.is_empty() {
-                println!("{}{line}", linef::prefix(ln));
+                println!("{}{line}{suffix}", linef::prefix(ln));
                 ln += 1;
                 continue;
             }
