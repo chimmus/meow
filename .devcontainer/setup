@@ -8,7 +8,3 @@ ln -sf /usr/bin/mise "$HOME/.local/bin/mise"
 
 git config --global user.name "$(cat /run/secrets/git_name)"
 git config --global user.email "$(cat /run/secrets/git_email)"
-
-gh auth login --with-token </run/secrets/gh_token
-
-gh auth setup-git
