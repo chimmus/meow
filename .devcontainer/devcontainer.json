@@ -3,11 +3,6 @@
         "context": "..",
         "dockerfile": "Dockerfile"
     },
-    "initializeCommand": "git config user.name | podman secret create --replace git_name - && git config user.email | podman secret create --replace git_email -",
-    "runArgs": [
-        "--secret", "git_name",
-        "--secret", "git_email"
-    ],
     "postCreateCommand": ".devcontainer/setup",
     "remoteEnv": {
         "REMOTE_CONTAINERS": "true"
